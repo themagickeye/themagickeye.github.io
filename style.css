@@ -225,7 +225,10 @@ body {
 }
 .gig-venue { grid-column: 2; color: var(--fg); font-weight: bold; }
 .gig-city  { grid-column: 4; justify-self: end; color: var(--dim); }
-.gig-link {
+/* Przycisk linku i etykieta statusu dzielą kolumnę i wygląd.
+   Status nie jest linkiem — bez :hover. */
+.gig-link,
+.gig-status {
   grid-column: 3;
   justify-self: center;
   color: var(--bg);
@@ -240,11 +243,23 @@ body {
 }
 .gig-link:hover, .gig-link:focus { background: var(--accent); outline: none; }
 
-/* Miniony koncert: cała linijka przekreślona i przygaszona */
+/* Miniony koncert: cała linijka (także etykieta statusu) przekreślona
+   i przygaszona. opacity jest na wierszu, nie na dzieciach. */
 .gig--past { opacity: 0.5; }
 .gig--past .gig-date,
 .gig--past .gig-venue,
 .gig--past .gig-city { text-decoration: line-through; }
+
+/* Odwołany, który dopiero nadchodzi: data, klub i miasto przygaszone
+   i przekreślone, etykieta zostaje w pełnej jasności.
+   :not(.gig--past) — miniony odwołany bierze przygaszenie z .gig--past,
+   żeby 0.5 nie złożyło się na 0.5. */
+.gig--cancelled:not(.gig--past) .gig-date,
+.gig--cancelled:not(.gig--past) .gig-venue,
+.gig--cancelled:not(.gig--past) .gig-city { opacity: 0.5; }
+.gig--cancelled .gig-date,
+.gig--cancelled .gig-venue,
+.gig--cancelled .gig-city { text-decoration: line-through; }
 
 .empty-note { color: var(--dim); margin-top: 1rem; font-style: italic; }
 
@@ -344,9 +359,9 @@ body {
     gap: 0.15rem;
   }
   /* w stosie jednokolumnowym kasujemy jawne przypisania kolumn */
-  .gig-date, .gig-venue, .gig-city, .gig-link { grid-column: auto; }
+  .gig-date, .gig-venue, .gig-city, .gig-link, .gig-status { grid-column: auto; }
   .gig-city { justify-self: start; }
-  .gig-link { justify-self: start; margin-top: 0.35rem; }
+  .gig-link, .gig-status { justify-self: start; margin-top: 0.35rem; }
   .main-nav { font-size: 1.15rem; }
   .main-nav .sep { display: none; }
   .main-nav a { display: inline-block; padding: 0.15rem 0.5rem; }
