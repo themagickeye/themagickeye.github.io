@@ -64,6 +64,7 @@ TRANSLATIONS = [
     ('<span class="gig-date">16.10.2026</span>', '<span class="gig-date">16 Oct 2026</span>'),
     ('<span class="gig-date">17.10.2026</span>', '<span class="gig-date">17 Oct 2026</span>'),
     ('<span class="gig-date">17.12.2026</span>', '<span class="gig-date">17 Dec 2026</span>'),
+    ('<span class="gig-status">odwołany</span>', '<span class="gig-status">cancelled</span>'),
     ('Fort II — live sesja', 'Fort II — live session'),
     ('>link do wydarzenia FB</a>', '>FB event link</a>'),
     # nazwy klubów zostają — to nazwy własne. Miasto tylko tam, gdzie
@@ -98,7 +99,7 @@ TRANSLATIONS = [
 # Słowa, które po tłumaczeniu nie mają prawa zostać w treści.
 # Komentarze w kodzie są po polsku celowo — sprawdzamy tekst bez nich.
 FORBIDDEN = ["GNOZA", "RYTUAŁY", "INKANTACJE", "TELEPATIA",
-             "KONTAKT:", "Zespół", "live sesja", "Warszawa", "grafika:", "portrety",
+             "KONTAKT:", "Zespół", "live sesja", "Warszawa", "odwołany", "grafika:", "portrety",
              "wydarzenia", "pl_PL"]
 
 
